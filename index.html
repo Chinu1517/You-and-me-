@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: #0b0014;
+    color: white;
+    overflow: hidden;
+  }
+
+  /* Border Animation */
+  .border-text {
+    position: fixed;
+    width: 100%;
+    text-align: center;
+    font-size: 18px;
+    animation: move 12s linear infinite;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .top {
+    top: 5px;
+  }
+
+  .bottom {
+    bottom: 5px;
+    animation-direction: reverse;
+  }
+
+  @keyframes move {
+    from {
+      transform: translateX(-100%);
+    }
+
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Main Card */
+  .container {
+    position: relative;
+    z-index: 5;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    font-size: 1.5em;
+  }
+
+  button {
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  button:hover {
+    transform: scale(1.2);
+  }
+
+  .yes {
+    background: #ff4da6;
+    color: white;
+  }
+
+  .no {
+    background: #6d6d6d;
+    color: white;
+  }
+
+  /* Secret Message */
+  .secret {
+    display: none;
+    margin-top: 30px;
+    max-width: 600px;
+    line-height: 1.6;
+    animation: fadeIn 2s forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  img {
+    width: 250px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 0 30px pink;
+  }
+
+  /* Emoji Background */
+  .emoji {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.6;
+    animation: float 12s linear infinite;
+    z-index: 1;
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(110vh) rotate(0deg);
+    }
+
+    to {
+      transform: translateY(-10vh) rotate(360deg);
+    }
+  }
+
+  /* Fireworks */
+  .firework {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+  }
+
+  @keyframes explode {
+    from {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    to {
+      transform: scale(15);
+      opacity: 0;
+    }
+  }
+
+  /* Blast */
+  .blast {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, red, black);
+    animation: blast 0.6s forwards;
+    z-index: 10;
+  }
+
+  @keyframes blast {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <!-- Moving header text -->
+  <div class="border-text top">I love you ❤️ I love you ❤️ I love you ❤️</div>
+  <div class="border-text bottom">I love you ❤️ I love you ❤️ I love you ❤️</div>
+
+  <!-- Main Card -->
+  <div class="container" id="main">
+    <h1>Together Forever 💕</h1>
+    <h2>Will you be my Valentine?</h2>
+
+    <!-- Buttons -->
+    <div>
+      <button class="yes" id="yesButton" aria-label="Say Yes">Yes 💖</button>
+      <button class="no" id="noButton" aria-label="Say No">No 💥</button>
+    </div>
+
+    <!-- Secret Love Message -->
+    <div class="secret" id="secret">
+      <p>
+        I love you a lot mere baccheeee❤️✨.. and I am blessed to have you in my life🫶🏻🌷…<br>
+        You are my happiness… my goddess… my everything ❤️✨<br>
+        But most of all.. you are my bacchaa💕💫✨….<br><br>
+        I love you today ❤️, I will love you even more tomorrow 🫶🏻🌷…<br> and I will keep loving you forever 💕✨🌷💫….<br><br>
+        I am forever yours… 💫💕♾️….
+      </p>
+
+      <img src="https://i.imgur.com/fPU82Ga.jpeg" alt="Forever Us" />
+      <h3>Forever Together ❤️💫</h3>
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="song" src="https://www.dropbox.com/scl/fi/clv4wnabj3cl5iwhnr48z/Apna-Bana-Le-From-Bhediya-Arijit-Singh-Sachin-Jigar.mp3?rlkey=xt5uphedtsynhd4ukskyzmuys&st=mxvhxi57&raw=1"></audio>
+
+  <script>
+    const emojis = ["❤️", "🌷", "💖", "🌸", "💫", "💕"];
+
+    // Create and append emojis dynamically
+    function createEmojis() {
+      const emojiFragment = document.createDocumentFragment();
+
+      for (let i = 0; i < 35; i++) {
+        const span = document.createElement("span");
+        span.className = "emoji";
+        span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.animationDuration = (8 + Math.random() * 8) + "s";
+        span.style.fontSize = (18 + Math.random() * 20) + "px";
+        emojiFragment.appendChild(span);
+      }
+
+      document.body.appendChild(emojiFragment);
+    }
+
+    // Fireworks when "Yes" button clicked
+    function yesClicked() {
+      const song = document.getElementById("song");
+      const secretMessage = document.getElementById("secret");
+
+      song.play();
+      secretMessage.style.display = "block";
+
+      for (let i = 0; i < 20; i++) {
+        const firework = document.createElement("div");
+        firework.className = "firework";
+        firework.style.left = Math.random() * 100 + "vw";
+        firework.style.top = Math.random() * 100 + "vh";
+        firework.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+
+        document.body.appendChild(firework);
+
+        setTimeout(() => {
+          firework.remove();
+        }, 1000);
+      }
+    }
+
+    // Blast animation when "No" button clicked
+    function noClicked() {
+      const blast = document.createElement("div");
+      blast.className = "blast";
+      document.body.appendChild(blast);
+    }
+
+    // Initialize emojis
+    createEmojis();
+
+    // Add button listeners
+    document.getElementById("yesButton").addEventListener("click", yesClicked);
+    document.getElementById("noButton").addEventListener("click", noClicked);
+  </script>
+
+</body>
+</html>
